@@ -8,7 +8,7 @@ public class AgeValidatorBoundaryTests
     private readonly AgeValidator _validator = new();
 
     [Fact]
-    public void IsAdult_Turns18OnNewYearsDay_IsNotAdultOnNewYearsEve()
+    public void IsAdult_Turns18TomorrowOnNewYearsDay_ReturnsFalse()
     {
         var birthDate = new DateOnly(2008, 1, 1);
 
@@ -18,7 +18,7 @@ public class AgeValidatorBoundaryTests
     }
 
     [Fact]
-    public void IsAdult_Turns18OnNewYearsDay_IsAdultOnNewYearsDay()
+    public void IsAdult_Turns18TodayOnNewYearsDay_ReturnsTrue()
     {
         var birthDate = new DateOnly(2008, 1, 1);
 
@@ -28,7 +28,7 @@ public class AgeValidatorBoundaryTests
     }
 
     [Fact]
-    public void IsAdult_Turns18OnNewYearsEve_IsNotAdultDayBefore()
+    public void IsAdult_Turns18TomorrowOnNewYearsEve_ReturnsFalse()
     {
         var birthDate = new DateOnly(2008, 12, 31);
 
@@ -38,7 +38,7 @@ public class AgeValidatorBoundaryTests
     }
 
     [Fact]
-    public void IsAdult_Turns18OnNewYearsEve_IsAdultOnNewYearsEve()
+    public void IsAdult_Turns18TodayOnNewYearsEve_ReturnsTrue()
     {
         var birthDate = new DateOnly(2008, 12, 31);
 
