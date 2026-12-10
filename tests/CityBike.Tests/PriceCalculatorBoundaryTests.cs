@@ -40,10 +40,10 @@ public class PriceCalculatorBoundaryTests
     }
 
     [Fact]
-    public void Calculate_95MinutesAnd1Second_ReturnsMaxPrice250()
+    public void Calculate_95MinutesAnd1Second_ReturnsMaxPrice()
     {
         decimal price = _calculator.Calculate(95 * 60 + 1);
 
-        Assert.Equal(250m, price);
+        Assert.Equal(PriceCalculator.MaxPrice, price);
     }
 }
